@@ -8,6 +8,22 @@ public class OrdenadorObjetosSelection {
     // - Intercambiar solo cuando indiceMin != i al cierre de la pasada.
     // - Retornar el nuevo arreglo ordenado.
     public ProductoTienda[] ordenarPorPrecio(ProductoTienda[] original) {
-        return Arrays.copyOf(original, original.length);
+        ProductoTienda[] datos = Arrays.copyOf(original, original.length);
+        int n = datos.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            int indiceMin = i;
+            for (int j = i + 1; j < n; j++) {
+                if (datos[j].getPrecio() < datos[indiceMin].getPrecio()) {
+                    indiceMin = j;
+                }
+            }
+            if (indiceMin != i) {
+                ProductoTienda temp = datos[i];
+                datos[i] = datos[indiceMin];
+                datos[indiceMin] = temp;
+            }
+        }
+        return datos;
     }
 }
